@@ -12,6 +12,7 @@ const groups = [
   { key: "kind", label: "Тип", options: [["all", "Усі"], ["home", "Житло"], ["hotel", "Готелі"]] },
   { key: "status", label: "Статус", options: [["all", "Усі"], ["building", "Будується"], ["done", "Здано"]] },
 ] as const;
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <section id="proekty" class="catalog" data-rec="B-R005,SEO-R007,B-R013" aria-labelledby="proekty-title">
   <div class="container catalog__head">
@@ -47,7 +48,7 @@ const groups = [
         {building.map((p, i) => (
           <li class="row" data-item data-city={p.city} data-kind={p.kind} data-status={p.status}>
             <figure class="row__figure">
-              <img src={`/img/${p.image}-720.webp`} srcset={`/img/${p.image}-480.webp 480w, /img/${p.image}-720.webp 720w`} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 38vw" width="720" height="900" alt={p.alt} loading="lazy" decoding="async" />
+              <img src={`${B}img/${p.image}-720.webp`} srcset={`${B}img/${p.image}-480.webp 480w, ${B}img/${p.image}-720.webp 720w`} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 38vw" width="720" height="900" alt={p.alt} loading="lazy" decoding="async" />
             </figure>
             <div class="row__body">
               <p class="row__status">{p.statusText}</p>
@@ -77,7 +78,7 @@ const groups = [
       <ul class="index">
         {done.map((p) => (
           <li class="index__item" data-item data-city={p.city} data-kind={p.kind} data-status={p.status}>
-            <img class="index__thumb" src={`/img/${p.image}-240.webp`} srcset={`/img/${p.image}-240.webp 240w, /img/${p.image}-360.webp 360w`} sizes="120px" width="240" height="240" alt={p.alt} loading="lazy" decoding="async" />
+            <img class="index__thumb" src={`${B}img/${p.image}-240.webp`} srcset={`${B}img/${p.image}-240.webp 240w, ${B}img/${p.image}-360.webp 360w`} sizes="120px" width="240" height="240" alt={p.alt} loading="lazy" decoding="async" />
             <div class="index__body">
               <h4 class="index__name">{p.name}</h4>
               <p class="index__meta">{p.address}</p>

@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import { phoneMain, hours } from "../data/lev";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <section id="propozytsii" class="offers" aria-labelledby="propozytsii-title">
   <div class="container">
@@ -8,7 +9,7 @@ import { phoneMain, hours } from "../data/lev";
     <div class="offers__grid">
       <article class="tour">
         <figure class="tour__figure">
-          <img src="/img/excursion-45-720.webp" srcset="/img/excursion-45-480.webp 480w, /img/excursion-45-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 100vw" width="720" height="900" alt="Геометрична скульптура та логотип LEV Development" loading="lazy" decoding="async" />
+          <img src={`${B}img/excursion-45-720.webp`} srcset={`${B}img/excursion-45-480.webp 480w, ${B}img/excursion-45-720.webp 720w`} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 100vw" width="720" height="900" alt="Геометрична скульптура та логотип LEV Development" loading="lazy" decoding="async" />
         </figure>
         <div class="tour__body">
           <h3 class="offers__h3">Короткі екскурсії проєктами</h3>

@@ -3,6 +3,7 @@ import Icon from "./Icon.astro";
 import { phoneMain, cityCount, cityName, type City } from "../data/lev";
 const cities: City[] = ["lviv", "kyiv", "bukovel"];
 const plural = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? "проєкт" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "проєкти" : "проєктів");
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <section id="hero" class="hero" data-rec="B-R004,B-R007,SEO-R003,SEO-R013,S-R010,G-R005,S-R013,MA-R007" aria-labelledby="hero-title" data-hero>
   <div class="hero__mass on-ink">
@@ -21,8 +22,8 @@ const plural = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? "проєкт" :
 
   <figure class="hero__figure">
     <picture>
-      <source media="(max-width: 1023px)" type="image/webp" srcset="/img/vero-1610-480.webp 480w, /img/vero-1610-780.webp 780w, /img/vero-1610-960.webp 960w" sizes="100vw" width="960" height="600" />
-      <img class="hero__img" src="/img/vero-45-720.webp" srcset="/img/vero-45-480.webp 480w, /img/vero-45-720.webp 720w, /img/vero-45-960.webp 960w" sizes="(min-width: 1024px) 42vw, 100vw" width="960" height="1200" alt="ЖК VERO, Львів-Сокільники, візуалізація" fetchpriority="high" decoding="async" />
+      <source media="(max-width: 1023px)" type="image/webp" srcset={`${B}img/vero-1610-480.webp 480w, ${B}img/vero-1610-780.webp 780w, ${B}img/vero-1610-960.webp 960w`} sizes="100vw" width="960" height="600" />
+      <img class="hero__img" src={`${B}img/vero-45-720.webp`} srcset={`${B}img/vero-45-480.webp 480w, ${B}img/vero-45-720.webp 720w, ${B}img/vero-45-960.webp 960w`} sizes="(min-width: 1024px) 42vw, 100vw" width="960" height="1200" alt="ЖК VERO, Львів-Сокільники, візуалізація" fetchpriority="high" decoding="async" />
     </picture>
     <figcaption class="hero__caption">ЖК VERO, Сокільники. Будується</figcaption>
   </figure>

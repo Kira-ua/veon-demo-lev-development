@@ -10,11 +10,12 @@ const nav = [
   { href: "#commerce", label: "Комерція" },
   { href: "#kontakty", label: "Контакти" },
 ];
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <header class="site-header" data-header>
   <div class="site-header__bar">
     <a class="site-header__logo" href="#top" aria-label="LEV Development, на початок сторінки">
-      <img src="/img/lev-logo.svg" width="140" height="49" alt="LEV Development" />
+      <img src={`${B}img/lev-logo.svg`} width="140" height="49" alt="LEV Development" />
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label="Головне меню" data-nav>
