@@ -1,0 +1,58 @@
+---
+import Icon from "./Icon.astro";
+import { phoneMain, hours } from "../data/lev";
+---
+<section id="propozytsii" class="offers" aria-labelledby="propozytsii-title">
+  <div class="container">
+    <h2 id="propozytsii-title" class="offers__title">Екскурсії та спецпропозиції</h2>
+    <div class="offers__grid">
+      <article class="tour">
+        <figure class="tour__figure">
+          <img src="/img/excursion-45-720.webp" srcset="/img/excursion-45-480.webp 480w, /img/excursion-45-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 100vw" width="720" height="900" alt="Геометрична скульптура та логотип LEV Development" loading="lazy" decoding="async" />
+        </figure>
+        <div class="tour__body">
+          <h3 class="offers__h3">Короткі екскурсії проєктами</h3>
+          <p>Visitor Centre у ЖК Feel House: консультації, переговорні, дитяча зона, паркінг і виставка скульптур.</p>
+          <dl class="tour__facts">
+            <div><dt>Адреса</dt><dd>Сокільники, вул. Героїв Крут</dd></div>
+            <div><dt>Графік</dt><dd class="tnum">{hours}</dd></div>
+          </dl>
+          <a class="btn btn--ink" href={phoneMain.href}><Icon name="phone" /><span>Записатися на екскурсію</span></a>
+        </div>
+      </article>
+
+      <article class="special">
+        <h3 class="offers__h3">Спецпропозиція для ЗСУ, ветеранів та мешканців ТОТ</h3>
+        <p>Умови розповість відділ продажу.</p>
+        <a class="btn btn--line" href={phoneMain.href}><Icon name="phone" /><span>Дізнатися умови</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offers { background: var(--color-stone); padding-block: var(--s-7); }
+  .offers__title { font-weight: 800; font-size: var(--fs-h2); max-width: 20ch; }
+  .offers__grid { display: grid; gap: var(--s-5); margin-top: var(--s-5); }
+  .offers__h3 { font-weight: 800; font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); line-height: 1.1; }
+  .tour { display: grid; gap: var(--s-3); }
+  .tour__figure { margin: 0; }
+  .tour__figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+  .tour__body { display: grid; gap: var(--s-2); justify-items: start; }
+  .tour__body p { max-width: 40ch; }
+  .tour__facts { display: grid; gap: 8px; margin: 0 0 8px; font-size: var(--fs-small); }
+  .tour__facts div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--s-2); }
+  .tour__facts dt { color: var(--color-muted); }
+  .tour__facts dd { margin: 0; font-weight: 500; }
+  .special { display: grid; gap: var(--s-2); justify-items: start; align-content: start; padding: var(--s-4) 0 0 var(--s-3); border-left: var(--edge) solid var(--color-text); }
+
+  @media (min-width: 640px) {
+    .tour { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: end; }
+    .tour__figure img { aspect-ratio: 4 / 5; }
+  }
+  @media (min-width: 1024px) {
+    .offers__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: var(--s-6); }
+    .tour { grid-column: 1 / span 7; gap: var(--s-4); }
+    .special { grid-column: 9 / span 4; align-self: end; padding: var(--s-5) 0 var(--s-1) var(--s-4); }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Catalog from "../components/Catalog.astro";
+import ProLev from "../components/ProLev.astro";
+import Offers from "../components/Offers.astro";
+import Commerce from "../components/Commerce.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { projects, socials, email } from "../data/lev";
+
+// JSON-LD (B-R007): organisation with the main sales office and the list of projects. No URLs of the current site.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "RealEstateAgent"],
+      name: "LEV Development",
+      foundingDate: "2015",
+      founder: [{ "@type": "Person", name: "Василь Левицький" }, { "@type": "Person", name: "Олександр Островський" }],
+      telephone: ["+380671202230", "+380677389004"],
+      email,
+      address: { "@type": "PostalAddress", streetAddress: "вул. Малоголосківська, 30", addressLocality: "Львів", addressCountry: "UA" },
+      openingHours: ["Mo-Fr 09:00-18:00", "Sa 10:00-14:00"],
+      sameAs: socials.map((s) => s.href),
+    },
+    {
+      "@type": "ItemList",
+      name: "Проєкти LEV Development",
+      itemListElement: projects.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: { "@type": p.kind === "hotel" ? "Hotel" : "ApartmentComplex", name: p.kind === "hotel" ? p.name : `ЖК ${p.name}`, address: p.address },
+      })),
+    },
+  ],
+};
+---
+<Base lang="uk" title="Новобудови бізнес-класу у Львові та Києві — LEV Development" description="ЖК бізнес-класу LEV Development у Львові, Києві та Буковелі: VERO, SOUL PARK, Central Hills. №5 у ТОП-100 девелоперів України. Телефон: +38 067 120 22 30.">
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F5F3EF" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Catalog />
+  <ProLev />
+  <Offers />
+  <Commerce />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <CallBar />
+  </Fragment>
+</Base>

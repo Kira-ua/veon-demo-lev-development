@@ -1,0 +1,101 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phoneMain } from "../data/lev";
+
+const nav = [
+  { href: "#proekty", label: "Проєкти" },
+  { href: "#pro-lev", label: "Чому LEV" },
+  { href: "#propozytsii", label: "Пропозиції" },
+  { href: "#commerce", label: "Комерція" },
+  { href: "#kontakty", label: "Контакти" },
+];
+---
+<header class="site-header" data-header>
+  <div class="site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="LEV Development, на початок сторінки">
+      <img src="/img/lev-logo.svg" width="140" height="49" alt="LEV Development" />
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Головне меню" data-nav>
+      <ul class="site-nav__list">
+        {nav.map((i) => <li><a class="site-nav__link" href={i.href} data-nav-link>{i.label}</a></li>)}
+        <li><FutureLink note="Розділ у розробці" class="site-nav__link site-nav__future">Новини</FutureLink></li>
+      </ul>
+      <a class="site-nav__phone tnum" href={phoneMain.href}>
+        <span class="site-nav__phone-label">Відділ продажу</span>
+        {phoneMain.display}
+      </a>
+    </nav>
+
+    <a class="site-header__phone tnum" href={phoneMain.href}>{phoneMain.display}</a>
+    <a class="site-header__call" href={phoneMain.href}>
+      <Icon name="phone" />
+      <span>Подзвонити</span>
+    </a>
+    <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger>
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+      <span class="visually-hidden" data-burger-label>Відкрити меню</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const burger = document.querySelector<HTMLButtonElement>("[data-burger]");
+  const nav = document.querySelector<HTMLElement>("[data-nav]");
+  const label = document.querySelector<HTMLElement>("[data-burger-label]");
+  const set = (open: boolean) => {
+    if (!burger || !nav) return;
+    burger.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+    document.documentElement.classList.toggle("menu-open", open);
+    if (label) label.textContent = open ? "Закрити меню" : "Відкрити меню";
+  };
+  burger?.addEventListener("click", () => set(burger.getAttribute("aria-expanded") !== "true"));
+  nav?.querySelectorAll("[data-nav-link]").forEach((a) => a.addEventListener("click", () => set(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && burger?.getAttribute("aria-expanded") === "true") { set(false); burger.focus(); } });
+  window.matchMedia("(min-width: 1180px)").addEventListener("change", () => set(false));
+</script>
+
+<style>
+  :global(html.menu-open) { overflow: hidden; }
+
+  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-line); }
+  .site-header__bar { display: flex; align-items: center; gap: var(--s-2); height: var(--header-h); max-width: var(--container); margin-inline: auto; padding-inline: var(--pad); }
+  .site-header__logo { display: inline-flex; align-items: center; min-height: var(--tap); margin-right: auto; }
+  .site-header__logo img { width: 104px; height: auto; }
+  .site-header__phone { display: none; }
+  .site-header__call { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; background: var(--color-text); color: var(--color-bg); font-weight: 600; font-size: .9375rem; text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out); }
+  .site-header__call:hover { background: var(--color-accent-text); }
+  .site-header__call :global(svg) { width: 18px; height: 18px; }
+  .site-header__burger { display: none; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; background: transparent; cursor: pointer; }
+  :global(.js) .site-header__burger { display: inline-flex; }
+  .site-header__burger :global(svg) { width: 28px; height: 28px; }
+  .site-header__burger :global(.i-close) { display: none; }
+  .site-header__burger[aria-expanded="true"] :global(.i-open) { display: none; }
+  .site-header__burger[aria-expanded="true"] :global(.i-close) { display: block; }
+
+  /* Mobile menu: full screen on paper, large Geologica items. Hidden only when scripting runs. */
+  .site-nav { display: none; }
+  :global(.js) .site-nav.is-open { display: flex; flex-direction: column; justify-content: space-between; position: fixed; inset: var(--header-h) 0 0 0; padding: var(--s-4) var(--pad) var(--s-5); background: var(--color-bg); overflow-y: auto; }
+  .site-nav__list { display: flex; flex-direction: column; }
+  .site-nav__link { display: flex; align-items: center; min-height: 56px; font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1.1; text-decoration: none; border-bottom: 1px solid var(--color-line); }
+  .site-nav__link:hover { color: var(--color-accent-text); }
+  :global(.site-nav__future.future-link) { width: 100%; min-height: 56px; font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; color: var(--color-muted); border-bottom: 1px solid var(--color-line); }
+  .site-nav__phone { white-space: nowrap; display: flex; flex-direction: column; gap: 4px; margin-top: var(--s-5); font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; text-decoration: none; }
+  .site-nav__phone-label { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-small); color: var(--color-muted); }
+
+  @media (min-width: 1180px) {
+    .site-header__logo img { width: 120px; }
+    .site-header__call, :global(.js) .site-header__burger { display: none; }
+    .site-header__phone { display: inline-flex; align-items: center; min-height: var(--tap); margin-left: var(--s-4); font-weight: 600; font-size: 1.0625rem; text-decoration: none; border-bottom: 2px solid var(--color-text); line-height: 1.2; min-height: 0; padding-block: 4px; transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+    .site-header__phone:hover { color: var(--color-accent-text); border-color: var(--color-accent-text); }
+    .site-nav, :global(.js) .site-nav.is-open { display: block; position: static; padding: 0; background: none; }
+    .site-nav__list { flex-direction: row; gap: clamp(16px, 1.8vw, 28px); }
+    .site-nav__link { min-height: var(--tap); font-family: var(--font-body); font-weight: 500; font-size: 1rem; border: 0; text-underline-offset: 6px; }
+    .site-nav__link:hover { color: var(--color-text); text-decoration: underline; text-decoration-thickness: 2px; }
+    :global(.site-nav__future.future-link) { width: auto; min-height: var(--tap); font-family: var(--font-body); font-weight: 500; font-size: 1rem; border: 0; text-decoration: underline dotted 1px; }
+    .site-nav__phone { display: none; }
+  }
+</style>

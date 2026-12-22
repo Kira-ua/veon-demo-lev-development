@@ -1,0 +1,71 @@
+/* Hallmark · shape: L-frame (logo geometry) · genre: modern-minimal · theme: custom · job: buy · idea: "Кожен дім LEV вписаний у чорний кут літери L, як слово DEVELOPMENT у логотипі" · vibe: "масивно, точно, по-архітектурному спокійно" * paper: #F5F3EF · accent: #C8A882 · display: Geologica · body: IBM Plex Sans · hero: L-shaped ink mass with H1, client render set into its inner corner · nav: light bar, anchors + phone as text · footer: light, black logo · imagery: client photos · signature: house photo set into the inner corner of the black L * axes: light/grotesk-heavy/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, the page argues with facts (rating, handed-over houses) instead of promo stickers; kept promos below the catalogue */
+/* Hallmark · waive 38iii · .hero__brand is the first line of the H1 at a second size and weight, same colour as the rest · it repeats the logo, where small DEVELOPMENT is set inside the big LEV */
+/* Hallmark · dismissed 11 · the scale lives on the project rows only and is answered by the shifting black edge · concept.md motion row three names this L-corner hover for LEV */
+/* Hallmark · dismissed 28a · the LCP is the VERO render in the hero with fetchpriority high; lazy images are below the fold */
+/* Hallmark · dismissed F4 · sand fill lives only on ink and ink fill only on paper, so each surface has one filled primary */
+/* Hallmark · dismissed F19 · Geologica 700/800 for heads and IBM Plex 400/500/600 for text are fixed by concept.md for LEV */
+/* Hallmark · dismissed 49 · long call labels wrap only under 400px where nowrap would overflow; from 400px buttons are nowrap */
+/* Client design tokens: only from design/concept.md (veon-concept: colors, fonts). One token system. */
+:root {
+  /* Colour roles (concept.md, «Дизайн-система для FULL») */
+  --color-bg: #F5F3EF;            /* paper */
+  --color-text: #161412;          /* ink: text and the L mass */
+  --color-accent: #C8A882;        /* sand: only on ink (text, button, focus) or as a plane */
+  --color-accent-text: #7A5B33;   /* bronze: statuses and links on paper */
+  --color-muted: #5E5850;         /* secondary text on paper */
+  --color-stone: #E9E1D4;         /* «камінь» plane */
+  --color-muted-on-ink: #A39C92;  /* secondary text on ink */
+  --color-line: #D9D3CA;          /* decorative rules only */
+  --color-accent-ink: #161412;    /* text on a sand plane */
+  --color-focus: var(--color-text);
+
+  /* Type pair */
+  --font-display: "Geologica", "Geologica Fallback", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", Arial, sans-serif;
+
+  /* Type scale: 6 steps 88/56/40/24/18/15 + numeral */
+  --fs-h1: clamp(2.125rem, 4.4vw + 0.5rem, 4.75rem);
+  --fs-h1-brand: clamp(1.0625rem, 0.9vw + 0.75rem, 1.75rem);
+  --fs-h2: clamp(1.75rem, 3vw + 0.8rem, 3.5rem);
+  --fs-h3: clamp(1.75rem, 1.2vw + 1.2rem, 2.5rem);
+  --fs-h4: clamp(1.25rem, 0.5vw + 1.1rem, 1.5rem);
+  --fs-body: clamp(1.0625rem, 0.2vw + 1rem, 1.125rem);
+  --fs-small: clamp(0.875rem, 0.15vw + 0.84rem, 0.9375rem);
+  --fs-numeral: clamp(7.5rem, 15vw, 14rem);
+  --fs-phone: clamp(2.25rem, 5vw + 0.5rem, 5.5rem);
+  --lh-caps: 1.06;
+  --lh-body: 1.55;
+
+  /* Grid and rhythm: 12 columns, max 1440, scale 8/16/24/32/48/72/120/160 */
+  --container: 1440px;
+  --pad: clamp(20px, 5vw, 96px);
+  --gap: clamp(16px, 1.6vw, 24px);
+  /* side gutter of the capped container, measured against <main> (container-type: inline-size) */
+  --side: max(var(--pad), (100cqw - var(--container)) / 2 + var(--pad));
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 72px;
+  --s-7: clamp(72px, 8vw, 120px);
+  --s-8: clamp(96px, 11vw, 160px);
+  --space: var(--pad);
+  --radius: 0;
+  --edge: 12px;                   /* the black L edge around project photos */
+  --header-h: 64px;
+  --callbar-h: 56px;
+  --tap: 48px;
+  --btn-h: 56px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 700ms;
+  --dur-fast: 240ms;
+  --dur-mid: 300ms;
+  /* Breakpoints (literal in media queries): 640 / 1024 / 1280 */
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 76px; --btn-h: 52px; --edge: 12px; }
+}

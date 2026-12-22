@@ -1,0 +1,102 @@
+---
+import Icon from "./Icon.astro";
+import { phoneMain, cityCount, cityName, type City } from "../data/lev";
+const cities: City[] = ["lviv", "kyiv", "bukovel"];
+const plural = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? "проєкт" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "проєкти" : "проєктів");
+---
+<section id="hero" class="hero" data-rec="B-R004,B-R007,SEO-R003,SEO-R013,S-R010,G-R005,S-R013,MA-R007" aria-labelledby="hero-title" data-hero>
+  <div class="hero__mass on-ink">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__brand">LEV Development —</span>
+        <span class="hero__main">новобудови бізнес-класу у Львові та Києві</span>
+      </h1>
+      <p class="hero__lead">Оберіть житловий комплекс за містом і терміном здачі, а відділ продажу розповість деталі.</p>
+      <div class="hero__actions">
+        <a class="btn btn--sand hero__cta" href="#proekty">Обрати проєкт</a>
+        <a class="hero__phone tnum" href={phoneMain.href}><Icon name="phone" /><span>{phoneMain.display}</span></a>
+      </div>
+    </div>
+  </div>
+
+  <figure class="hero__figure">
+    <picture>
+      <source media="(max-width: 1023px)" type="image/webp" srcset="/img/vero-1610-480.webp 480w, /img/vero-1610-780.webp 780w, /img/vero-1610-960.webp 960w" sizes="100vw" width="960" height="600" />
+      <img class="hero__img" src="/img/vero-45-720.webp" srcset="/img/vero-45-480.webp 480w, /img/vero-45-720.webp 720w, /img/vero-45-960.webp 960w" sizes="(min-width: 1024px) 42vw, 100vw" width="960" height="1200" alt="ЖК VERO, Львів-Сокільники, візуалізація" fetchpriority="high" decoding="async" />
+    </picture>
+    <figcaption class="hero__caption">ЖК VERO, Сокільники. Будується</figcaption>
+  </figure>
+
+  <div class="hero__leg on-ink">
+    <ul class="hero__cities" aria-label="Проєкти за містом">
+      {cities.map((c) => (
+        <li>
+          <a class="hero__city" href="#proekty" data-city-link={c}>
+            <span class="hero__city-name">{cityName[c]}</span>
+            <span class="hero__city-count tnum">{cityCount(c)} {plural(cityCount(c))}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="hero__proof">№5 у ТОП-100 девелоперів України, LUN Awards 2026</p>
+  </div>
+</section>
+
+<style>
+  .hero { display: grid; grid-template-columns: 16px minmax(0, 1fr); grid-template-areas: "edge figure" "mass mass" "leg leg"; margin-top: var(--header-h); }
+  .hero::before { content: ""; grid-area: edge; background: var(--color-text); }
+  .hero__figure { grid-area: figure; margin: 0; position: relative; overflow: hidden; background: var(--color-stone); }
+  .hero__img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .hero__caption { position: absolute; left: 0; bottom: 0; padding: 4px 12px 4px 8px; background: var(--color-text); color: var(--color-bg); font-size: .8125rem; font-weight: 500; line-height: 1.3; }
+  .hero__mass { grid-area: mass; padding: var(--s-3) var(--pad) var(--s-3); }
+  .hero__title { display: flex; flex-direction: column; gap: 8px; }
+  .hero__brand { font-weight: 700; font-size: var(--fs-h1-brand); line-height: 1.1; color: var(--color-bg); letter-spacing: 0; }
+  .hero__main { font-weight: 800; font-size: var(--fs-h1); line-height: 1.04; }
+  .hero__lead { margin-top: var(--s-2); max-width: 34ch; color: var(--color-bg); font-size: var(--fs-body); line-height: 1.5; }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-3); }
+  .hero__cta { width: 100%; }
+  .hero__phone { display: none; }
+  .hero__leg { grid-area: leg; padding: 0 var(--pad) var(--s-3); }
+  .hero__cities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-muted-on-ink); }
+  .hero__city { display: flex; flex-direction: column; gap: 2px; min-height: var(--tap); padding: 12px 8px 4px 0; text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+  .hero__city-name { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; line-height: 1.1; text-transform: uppercase; }
+  .hero__city-count { font-variant-numeric: tabular-nums; font-size: .8125rem; color: var(--color-muted-on-ink); }
+  .hero__city:hover .hero__city-name { color: var(--color-accent); }
+  .hero__proof { margin-top: var(--s-2); font-size: .8125rem; color: var(--color-muted-on-ink); }
+
+  @media (min-width: 640px) {
+    .hero { grid-template-columns: 24px minmax(0, 1fr); }
+    .hero__cta { width: auto; }
+    .hero__phone { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); font-weight: 600; font-size: 1.125rem; text-decoration: none; color: var(--color-bg); }
+    .hero__phone :global(svg) { width: 20px; height: 20px; color: var(--color-accent); }
+    .hero__phone:hover span { text-decoration: underline; text-underline-offset: 5px; }
+    .hero__city-name { font-size: 1.5rem; }
+    .hero__city-count { font-size: var(--fs-small); }
+  }
+
+  /* Desktop: the L. Vertical ink mass on the left (7/12), the render set into the inner corner, the leg below. */
+  @media (min-width: 1024px) {
+    .hero { --mass-w: calc(var(--side) + (100% - 2 * var(--side)) * 7 / 12);
+      grid-template-columns: var(--mass-w) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "mass figure" "leg leg";
+      height: calc(100svh - var(--header-h)); min-height: 600px; max-height: 920px; }
+    .hero::before { display: none; }
+    .hero__mass { display: flex; align-items: center; padding: var(--s-4) var(--s-5) var(--s-4) var(--side); }
+    .hero__text { max-width: 760px; }
+    .hero__title { gap: 16px; }
+    .hero__lead { margin-top: var(--s-4); }
+    .hero__actions { margin-top: var(--s-5); }
+    .hero__img { aspect-ratio: auto; object-position: 50% 40%; }
+    .hero__caption { padding: 8px 16px; font-size: var(--fs-small); }
+    .hero__leg { display: grid; grid-template-columns: var(--mass-w) minmax(0, 1fr); align-items: end; padding: 0 var(--side) 0 0; margin-left: 0; min-height: clamp(144px, 19svh, 200px); }
+    .hero__cities { padding-left: var(--side); padding-right: var(--s-5); border-top: 0; }
+    .hero__city { padding: 32px 16px 40px 0; border-top: 1px solid var(--color-muted-on-ink); }
+    .hero__city-name { font-size: clamp(1.5rem, 1.4vw + .6rem, 2rem); }
+    .hero__proof { margin: 0; padding: 32px 0 40px var(--s-4); max-width: 30ch; font-size: var(--fs-small); color: var(--color-bg); }
+  }
+
+  /* Motion 1: the render opens from the inner corner of the L (bottom-left) once; the text is never delayed. */
+  @keyframes corner-open { from { clip-path: inset(22% 26% 0 0); opacity: .35; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+  .hero__img { animation: corner-open 800ms var(--ease-out) both; }
+  @media (max-width: 1023px) { .hero__img { animation-duration: 500ms; } }
+  @media (prefers-reduced-motion: reduce) { .hero__img { animation: none; } }
+</style>

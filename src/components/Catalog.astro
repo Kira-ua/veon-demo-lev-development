@@ -1,0 +1,257 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { projects, phoneMain, cityName } from "../data/lev";
+
+const building = projects.filter((p) => p.status === "building");
+const done = projects.filter((p) => p.status === "done");
+const kindName = { home: "Житло", hotel: "Готель" } as const;
+
+const groups = [
+  { key: "city", label: "Місто", options: [["all", "Усі"], ["lviv", "Львів"], ["kyiv", "Київ"], ["bukovel", "Буковель"]] },
+  { key: "kind", label: "Тип", options: [["all", "Усі"], ["home", "Житло"], ["hotel", "Готелі"]] },
+  { key: "status", label: "Статус", options: [["all", "Усі"], ["building", "Будується"], ["done", "Здано"]] },
+] as const;
+---
+<section id="proekty" class="catalog" data-rec="B-R005,SEO-R007,B-R013" aria-labelledby="proekty-title">
+  <div class="container catalog__head">
+    <h2 id="proekty-title" class="catalog__title">Проєкти LEV у Львові, Києві та Буковелі</h2>
+    <p class="catalog__intro">Спершу ті, що будуються. Нижче вже здані будинки, які можна приїхати й подивитися.</p>
+  </div>
+
+  <div class="filters" data-filters>
+    <div class="container filters__inner">
+      <div class="filters__scroll">
+      {groups.map((g) => (
+        <div class="filters__group" role="group" aria-label={g.label}>
+          <span class="filters__label" aria-hidden="true">{g.label}</span>
+          {g.options.map(([v, t]) => (
+            <button type="button" class="chip" data-filter={g.key} data-value={v} aria-pressed={v === "all" ? "true" : "false"}>{t}</button>
+          ))}
+        </div>
+      ))}
+      </div>
+      <p class="filters__count tnum" aria-live="polite" data-count>Знайдено: {projects.length}</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="catalog__empty" data-empty hidden>
+      <p data-empty-text>Немає проєктів за вибраними фільтрами.</p>
+      <button type="button" class="btn btn--line" data-reset>Показати всі проєкти</button>
+    </div>
+
+    <div class="group" data-group="building">
+      <h3 class="group__title">Будується</h3>
+      <ul class="rows">
+        {building.map((p, i) => (
+          <li class="row" data-item data-city={p.city} data-kind={p.kind} data-status={p.status}>
+            <figure class="row__figure">
+              <img src={`/img/${p.image}-720.webp`} srcset={`/img/${p.image}-480.webp 480w, /img/${p.image}-720.webp 720w`} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 38vw" width="720" height="900" alt={p.alt} loading="lazy" decoding="async" />
+            </figure>
+            <div class="row__body">
+              <p class="row__status">{p.statusText}</p>
+              <h4 class="row__name">ЖК {p.name}</h4>
+              <p class="row__meta">{p.address}{p.klass && <><br />{p.klass}</>}</p>
+              {p.note && <p class="row__note">{p.note}</p>}
+              <div class="row__actions">
+                <a class="btn btn--ink row__call" href={phoneMain.href}><Icon name="phone" /><span>Зателефонувати щодо ЖК</span></a>
+                <FutureLink note="Розділ у розробці">Детальніше</FutureLink>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="group group--done" data-group="done">
+    <div class="band on-ink">
+      <div class="container band__inner">
+        <h3 class="band__title">Вже здано</h3>
+        <p class="band__text">Приїжджайте подивитися. Екскурсію проєктом організує відділ продажу.</p>
+        <a class="band__phone tnum" href={phoneMain.href}><Icon name="phone" /><span>{phoneMain.display}</span></a>
+      </div>
+    </div>
+    <div class="container">
+      <ul class="index">
+        {done.map((p) => (
+          <li class="index__item" data-item data-city={p.city} data-kind={p.kind} data-status={p.status}>
+            <img class="index__thumb" src={`/img/${p.image}-240.webp`} srcset={`/img/${p.image}-240.webp 240w, /img/${p.image}-360.webp 360w`} sizes="120px" width="240" height="240" alt={p.alt} loading="lazy" decoding="async" />
+            <div class="index__body">
+              <h4 class="index__name">{p.name}</h4>
+              <p class="index__meta">{p.address}</p>
+            </div>
+            <p class="index__kind">{p.klass ?? kindName[p.kind]}<br /><span class="index__city">{cityName[p.city]}</span></p>
+          </li>
+        ))}
+        <li class="index__more"><FutureLink note="Розділ у розробці">Усі реалізовані проєкти</FutureLink><span class="index__more-text">OBRIY, OBRIY 2, OBRIY 3, ARTHOUSE park, Geneva, SHUTTLE</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .catalog { padding-top: var(--s-7); }
+  .catalog__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .catalog__title { font-weight: 800; font-size: var(--fs-h2); max-width: 16ch; }
+  .catalog__intro { max-width: 46ch; color: var(--color-muted); }
+
+  /* Filters: shown only when scripting runs; pinned under the header */
+  .filters { display: none; }
+  :global(.js) .filters { display: block; position: sticky; top: var(--header-h); z-index: 10; background: var(--color-bg); border-block: 1px solid var(--color-line); }
+  .filters__inner { display: flex; align-items: center; gap: var(--s-2); padding-block: 8px; }
+  .filters__scroll { display: flex; align-items: center; gap: var(--s-2) var(--s-4); flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .filters__group { display: flex; align-items: center; gap: 4px; flex: none; }
+  .filters__label { margin-right: 4px; font-size: var(--fs-small); color: var(--color-muted); }
+  .chip { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--color-text); border-radius: var(--radius); background: transparent; font-weight: 500; font-size: .9375rem; cursor: pointer; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .chip:hover { background: var(--color-stone); }
+  .chip[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); }
+  @media (max-width: 639px) { .filters__inner { flex-wrap: wrap; row-gap: 4px; padding-top: 4px; } .filters__count { order: -1; width: 100%; } .filters__scroll { scroll-padding-inline: var(--pad); } }
+  .filters__count { flex: none; margin-left: auto; font-weight: 600; font-size: var(--fs-small); white-space: nowrap; }
+
+  .catalog__empty { display: grid; justify-items: start; gap: var(--s-2); padding: var(--s-5) 0; }
+  .catalog__empty[hidden] { display: none; }
+
+  .group[hidden], [data-item][hidden] { display: none; }
+  .group__title { margin-top: var(--s-5); padding-bottom: var(--s-2); font-weight: 800; font-size: var(--fs-h4); border-bottom: 2px solid var(--color-text); }
+
+  /* Building rows: the photo stands in the inner corner of a black L (edge left and bottom) */
+  .rows { display: grid; }
+  .row { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: var(--s-2) var(--s-2); padding: var(--s-4) 0; border-bottom: 1px solid var(--color-line); }
+  .row__figure { position: relative; margin: 0 0 var(--edge) var(--edge); align-self: start; }
+  .row__figure::before { content: ""; position: absolute; inset: 0 auto calc(-1 * var(--edge)) calc(-1 * var(--edge)); width: calc(100% + var(--edge)); background: var(--color-text); transition: transform var(--dur-mid) var(--ease-out); }
+  .row__figure img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform var(--dur-mid) var(--ease-out); }
+  .row__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .row__status { font-weight: 500; font-size: var(--fs-small); color: var(--color-accent-text); }
+  .row__name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.375rem, 2.2vw + .6rem, 2.5rem); line-height: 1.08; text-transform: uppercase; letter-spacing: -0.01em; overflow-wrap: break-word; }
+  .row__meta { font-weight: 500; font-size: var(--fs-small); line-height: 1.4; }
+  .row__note { display: none; color: var(--color-muted); max-width: 44ch; }
+  .row__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--s-3); }
+  .row__call { flex: 1 1 auto; }
+
+  @media (max-width: 639px) {
+    .row { row-gap: 4px; align-items: start; align-content: start; }
+    .row__body { display: contents; }
+    .row__figure { grid-column: 1; grid-row: 1 / span 4; }
+    .row__status, .row__name, .row__meta { grid-column: 2; }
+    .row__actions { grid-column: 1 / -1; margin-top: var(--s-2); }
+  }
+  @media (min-width: 640px) {
+    .row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-4); padding: var(--s-5) 0; }
+    .row__body { gap: 8px; justify-content: center; }
+    .row__note { display: block; margin-top: 8px; }
+    .row__actions { grid-column: auto; margin-top: var(--s-3); }
+    .row__call { flex: 0 0 auto; }
+  }
+  @media (min-width: 1024px) {
+    .catalog__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--gap); margin-bottom: var(--s-5); }
+    .catalog__intro { padding-bottom: 8px; }
+    .row { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding: var(--s-6) 0; }
+    .row__figure { grid-column: 1 / span 4; }
+    .row__body { grid-column: 6 / span 7; gap: 12px; }
+    .row__status { font-size: 1rem; }
+    .row__meta { font-size: 1rem; }
+    .row__name { margin-top: 4px; }
+  }
+  /* Motion 3: the L answers the pointer: photo scales inside, the black edge shifts out */
+  @media (hover: hover) and (min-width: 1024px) {
+    .row__figure { overflow: visible; }
+    .row:hover .row__figure img { transform: scale(1.03); }
+    .row:hover .row__figure::before, .row:focus-within .row__figure::before { transform: translate(-6px, 6px); }
+  }
+
+  /* Built: a black band, then a compact index */
+  .group--done { margin-top: var(--s-7); }
+  .band__inner { display: grid; gap: var(--s-2); padding-block: var(--s-5); }
+  .band__title { font-weight: 800; font-size: var(--fs-h3); }
+  .band__text { max-width: 40ch; color: var(--color-bg); }
+  .band__phone { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; text-decoration: none; color: var(--color-accent); }
+  .band__phone :global(svg) { width: 22px; height: 22px; }
+  .band__phone:hover span { text-decoration: underline; text-underline-offset: 6px; }
+  @media (min-width: 1024px) {
+    .band__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); align-items: center; gap: var(--gap); padding-block: var(--s-6); }
+    .band__phone { justify-self: end; font-size: 1.75rem; }
+  }
+
+  .index { display: grid; padding-top: var(--s-3); }
+  .index__item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px var(--s-2); align-items: center; padding: var(--s-2) 0; border-bottom: 1px solid var(--color-line); }
+  .index__thumb { width: 72px; height: 72px; object-fit: cover; grid-row: 1 / span 2; }
+  .index__name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.08; text-transform: uppercase; overflow-wrap: break-word; }
+  .index__meta { font-size: var(--fs-small); color: var(--color-muted); line-height: 1.4; }
+  .index__kind { grid-column: 2; font-weight: 500; font-size: var(--fs-small); line-height: 1.4; }
+  .index__city { color: var(--color-muted); font-weight: 400; }
+  .index__more { display: grid; align-content: center; gap: 0; padding: var(--s-2) 0; border-bottom: 1px solid var(--color-line); }
+  .index__more-text { font-size: var(--fs-small); color: var(--color-muted); }
+  @media (min-width: 640px) {
+    .index__item { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 12rem); gap: var(--s-3); }
+    .index__thumb { width: 96px; height: 96px; grid-row: auto; }
+    .index__kind { grid-column: auto; text-align: right; }
+    .index__name { font-size: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .index { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+    .index__item { grid-template-columns: 120px minmax(0, 1fr) minmax(0, 9rem); }
+    .index__thumb { width: 120px; height: 120px; }
+  }
+
+  /* Motion 2: filter results arrive (opacity + 8px), the counter updates */
+  @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  :global(.is-arriving) { animation: arrive var(--dur-fast) var(--ease-out) both; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.is-arriving) { animation: none; }
+    .row__figure::before, .row__figure img { transition: none; }
+    .row:hover .row__figure img { transform: none; }
+    .row:hover .row__figure::before, .row:focus-within .row__figure::before { transform: none; }
+  }
+</style>
+
+<script>
+  type Key = "city" | "kind" | "status";
+  const state: Record<Key, string> = { city: "all", kind: "all", status: "all" };
+  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-item]"));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-group]"));
+  const count = document.querySelector<HTMLElement>("[data-count]");
+  const empty = document.querySelector<HTMLElement>("[data-empty]");
+
+  const scroller = document.querySelector<HTMLElement>(".filters__scroll");
+  // keep the chosen chip inside the horizontal strip without moving the page
+  const reveal = (chip: HTMLElement) => {
+    if (!scroller) return;
+    const s = scroller.getBoundingClientRect(), r = chip.getBoundingClientRect();
+    if (r.left < s.left) scroller.scrollLeft -= s.left - r.left + 16;
+    else if (r.right > s.right) scroller.scrollLeft += r.right - s.right + 16;
+  };
+
+  const apply = () => {
+    let shown = 0;
+    for (const el of items) {
+      const ok = !(Object.keys(state) as Key[]).some((k) => state[k] !== "all" && el.dataset[k] !== state[k]);
+      const wasHidden = el.hidden;
+      el.hidden = !ok;
+      el.classList.remove("is-arriving");
+      if (ok) {
+        shown += 1;
+        if (wasHidden) { void el.offsetWidth; el.classList.add("is-arriving"); }
+      }
+    }
+    for (const g of groups) g.hidden = !g.querySelector("[data-item]:not([hidden])");
+    for (const c of chips) c.setAttribute("aria-pressed", String(state[c.dataset.filter as Key] === c.dataset.value));
+    if (count) count.textContent = `Знайдено: ${shown}`;
+    if (empty) {
+      empty.hidden = shown > 0;
+      const picked = chips.filter((c) => c.dataset.value !== "all" && state[c.dataset.filter as Key] === c.dataset.value).map((c) => `«${c.textContent?.trim()}»`);
+      const t = empty.querySelector("[data-empty-text]");
+      if (t) t.textContent = `Немає проєктів за вибором ${picked.join(" + ")}.`;
+    }
+    const active = chips.find((c) => c.dataset.filter === "city" && c.getAttribute("aria-pressed") === "true" && c.dataset.value !== "all");
+    if (active) reveal(active);
+  };
+
+  for (const c of chips) c.addEventListener("click", () => { state[c.dataset.filter as Key] = c.dataset.value ?? "all"; apply(); reveal(c); });
+  document.querySelector("[data-reset]")?.addEventListener("click", () => { state.city = state.kind = state.status = "all"; apply(); });
+  document.querySelectorAll<HTMLAnchorElement>("[data-city-link]").forEach((a) =>
+    a.addEventListener("click", () => { state.city = a.dataset.cityLink ?? "all"; state.kind = "all"; state.status = "all"; apply(); })
+  );
+</script>

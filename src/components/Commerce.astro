@@ -1,0 +1,33 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phoneMain, email } from "../data/lev";
+---
+<section id="commerce" class="commerce" aria-labelledby="commerce-title">
+  <div class="container commerce__inner">
+    <h2 id="commerce-title" class="commerce__title">LEV Commerce</h2>
+    <p class="commerce__text">Актуальні пропозиції для оренди комерційних приміщень у проєктах LEV Development.</p>
+    <ul class="commerce__links">
+      <li><a class="commerce__link tnum" href={phoneMain.href}><Icon name="phone" /><span>{phoneMain.display}</span></a></li>
+      <li><a class="commerce__link" href={`mailto:${email}`}><Icon name="mail" /><span>{email}</span></a></li>
+      <li><FutureLink note="Розділ у розробці">Переглянути приміщення</FutureLink></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .commerce { padding-block: var(--s-6); border-bottom: 1px solid var(--color-line); }
+  .commerce__inner { display: grid; gap: var(--s-2); }
+  .commerce__title { font-weight: 800; font-size: var(--fs-h3); }
+  .commerce__text { max-width: 44ch; color: var(--color-muted); }
+  .commerce__links { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .commerce__link { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .commerce__link :global(svg) { width: 20px; height: 20px; flex: none; }
+  .commerce__link:hover span { text-decoration: underline; text-underline-offset: 5px; }
+  @media (min-width: 1024px) {
+    .commerce__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; }
+    .commerce__title { grid-column: 1 / span 4; }
+    .commerce__text { grid-column: 5 / span 4; }
+    .commerce__links { grid-column: 9 / span 4; margin: 0; }
+  }
+</style>

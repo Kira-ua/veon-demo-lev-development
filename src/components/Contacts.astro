@@ -1,0 +1,66 @@
+---
+import Icon from "./Icon.astro";
+import { phoneMain, phoneSecond, email, telegram, mapMain, hours } from "../data/lev";
+---
+<section id="kontakty" class="contacts" data-rec="B-R003,S-R012" aria-labelledby="kontakty-title">
+  <div class="container">
+    <h2 id="kontakty-title" class="contacts__title">Відділи продажу LEV</h2>
+    <a class="contacts__phone tnum" href={phoneMain.href}>{phoneMain.display}</a>
+
+    <div class="contacts__grid">
+      <div class="office">
+        <h3 class="office__name">Основний відділ продажу</h3>
+        <p>Львів, вул. Малоголосківська, 30<br />ЖК OBRIY</p>
+        <p class="office__hours tnum">{hours}</p>
+        <a class="office__map link" href={mapMain} target="_blank" rel="noopener"><Icon name="map" /><span>Відкрити на карті</span></a>
+      </div>
+      <div class="office">
+        <h3 class="office__name">Visitor Centre</h3>
+        <p>Сокільники, вул. Героїв Крут<br />ЖК Feel House</p>
+        <p class="office__hours tnum">{hours}</p>
+      </div>
+      <div class="office office--more">
+        <h3 class="office__name">Також відділи продажу</h3>
+        <p>Львів, вул. П. Орлика, 30, ЖК Silent Park</p>
+        <p>Винники, вул. Галицька, ЖК Perfect Life</p>
+        <p class="office__note">Відділи продажу в Києві та Буковелі: адреси уточнюйте за телефоном.</p>
+      </div>
+    </div>
+
+    <ul class="channels">
+      <li><a class="channel tnum" href={phoneSecond.href}><Icon name="phone" /><span>{phoneSecond.display}</span></a></li>
+      <li><a class="channel" href={telegram} target="_blank" rel="noopener"><Icon name="telegram" /><span>Telegram LEV</span></a></li>
+      <li><a class="channel" href={`mailto:${email}`}><Icon name="mail" /><span>{email}</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contacts { padding-block: var(--s-8) var(--s-7); }
+  .contacts__title { font-weight: 800; font-size: var(--fs-h2); }
+  .contacts__phone { display: inline-block; margin-top: var(--s-3); font-family: var(--font-display); font-weight: 800; font-size: var(--fs-phone); line-height: 1; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); }
+  .contacts__phone:hover { color: var(--color-accent-text); }
+  .contacts__grid { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+  .office { display: grid; gap: 8px; align-content: start; padding-top: var(--s-2); border-top: 2px solid var(--color-text); }
+  .office__name { font-weight: 700; font-size: var(--fs-h4); line-height: 1.15; }
+  .office__hours { font-weight: 500; }
+  .office--more { border-top-width: 1px; border-color: var(--color-line); font-size: var(--fs-small); }
+  .office__note { color: var(--color-muted); }
+  .office__map { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); font-weight: 600; justify-self: start; }
+  .office__map :global(svg) { width: 20px; height: 20px; }
+  .channels { display: flex; flex-wrap: wrap; gap: 8px var(--s-4); margin-top: var(--s-5); }
+  .channel { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .channel :global(svg) { width: 20px; height: 20px; flex: none; }
+  .channel:hover span { text-decoration: underline; text-underline-offset: 5px; }
+  @media (min-width: 640px) {
+    .channel { white-space: nowrap; }
+    .contacts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .office--more { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .office { grid-column: span 4; }
+    .office--more { grid-column: span 4; }
+  }
+  @media (max-width: 359px) { .contacts__phone { font-size: 2rem; } }
+</style>
